@@ -1,0 +1,26 @@
+(aris-dashboard) {
+	root * /srv/aris-dashboard/current
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Cache-Control "no-cache"
+		-Server
+	}
+
+	@libui path /libui
+	redir @libui /libui/ 308
+	handle_path /libui/* {
+		root * /srv/aris-libui/current
+		file_server
+	}
+
+	@poker path /poker /poker/
+	redir @poker https://poker.aristidew.com 307
+	@index path /index /index.html
+	redir @index / 308
+
+	file_server
+}
